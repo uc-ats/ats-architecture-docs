@@ -1,0 +1,99 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="uc-ats-architecture" name="uc-ats-architecture">
+    <mxGraphModel dx="1173" dy="678" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <!-- Client -->
+        <mxCell id="client" value="Client" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="290" y="20" width="50" height="70" as="geometry"/>
+        </mxCell>
+        <!-- API Gateway -->
+        <mxCell id="api-gateway" value="API Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;" vertex="1" parent="1">
+          <mxGeometry x="250" y="110" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Service Registry -->
+        <mxCell id="service-registry" value="Service Registry&#xa;(Eureka)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
+          <mxGeometry x="250" y="190" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <!-- User Service -->
+        <mxCell id="user-service" value="User Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="60" y="290" width="120" height="50" as="geometry"/>
+        </mxCell>
+        <!-- File Service -->
+        <mxCell id="file-service" value="File Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;" vertex="1" parent="1">
+          <mxGeometry x="250" y="290" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <!-- ATS NLP Service -->
+        <mxCell id="ats-nlp" value="ATS NLP Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;" vertex="1" parent="1">
+          <mxGeometry x="440" y="290" width="130" height="50" as="geometry"/>
+        </mxCell>
+        <!-- Postgres DB -->
+        <mxCell id="postgres" value="Postgres&#xa;(User DB)" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="60" y="380" width="120" height="60" as="geometry"/>
+        </mxCell>
+        <!-- MongoDB -->
+        <mxCell id="mongo" value="MongoDB&#xa;(File DB)" style="shape=cylinder;whiteSpace=wrap;html=1;fillColor=#fff2cc;" vertex="1" parent="1">
+          <mxGeometry x="250" y="380" width="130" height="60" as="geometry"/>
+        </mxCell>
+        <!-- Docker Network Container -->
+        <mxCell id="docker-network" value="Docker Network" style="rounded=1;dashed=1;strokeColor=#999999;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="580" height="400" as="geometry"/>
+        </mxCell>
+        <!-- Connections -->
+        <!-- Client to API Gateway -->
+        <mxCell id="c2g" style="endArrow=block;html=1;" edge="1" parent="1" source="client" target="api-gateway">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- API Gateway to Service Registry -->
+        <mxCell id="g2r" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="api-gateway" target="service-registry">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- API Gateway to User Service -->
+        <mxCell id="g2u" style="endArrow=block;html=1;" edge="1" parent="1" source="api-gateway" target="user-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- API Gateway to File Service -->
+        <mxCell id="g2f" style="endArrow=block;html=1;" edge="1" parent="1" source="api-gateway" target="file-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- User Service to Postgres -->
+        <mxCell id="u2p" style="endArrow=block;html=1;" edge="1" parent="1" source="user-service" target="postgres">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- File Service to MongoDB -->
+        <mxCell id="f2m" style="endArrow=block;html=1;" edge="1" parent="1" source="file-service" target="mongo">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- File Service to ATS NLP Service -->
+        <mxCell id="f2n" style="endArrow=block;html=1;" edge="1" parent="1" source="file-service" target="ats-nlp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Service Registry to User Service -->
+        <mxCell id="r2u" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="service-registry" target="user-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Service Registry to File Service -->
+        <mxCell id="r2f" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="service-registry" target="file-service">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Service Registry to ATS NLP Service -->
+        <mxCell id="r2n" style="endArrow=block;html=1;dashed=1;" edge="1" parent="1" source="service-registry" target="ats-nlp">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <!-- Docker Network Container as parent -->
+        <mxCell id="docker-network-containment" style="group" vertex="1" parent="1">
+          <mxGeometry x="20" y="80" width="580" height="400" as="geometry"/>
+        </mxCell>
+        <!-- Assign elements to Docker Network container -->
+        <mxCell id="cont-api-gateway" parent="docker-network" source="api-gateway"/>
+        <mxCell id="cont-service-registry" parent="docker-network" source="service-registry"/>
+        <mxCell id="cont-user-service" parent="docker-network" source="user-service"/>
+        <mxCell id="cont-file-service" parent="docker-network" source="file-service"/>
+        <mxCell id="cont-ats-nlp" parent="docker-network" source="ats-nlp"/>
+        <mxCell id="cont-postgres" parent="docker-network" source="postgres"/>
+        <mxCell id="cont-mongo" parent="docker-network" source="mongo"/>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
